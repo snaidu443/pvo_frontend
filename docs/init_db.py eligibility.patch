@@ -1,0 +1,62 @@
+--- db/init_db.py
++++ db/init_db.py (with eligibility)
+@@ -6,6 +6,7 @@
+     python structx_db\\init_db.py            # create the tables if missing, verify the schema if present
+     python structx_db\\init_db.py --fresh    # SQLite only: delete the file and recreate (every asset's rows are lost)
+     python structx_db\\init_db.py --seed-demo # also insert the mock's six synthetic demo users (empty user table only)
++    python structx_db\\init_db.py --seed-eligibility  # also load the eligibility base data (empty policy table only)
+     python structx_db\\init_db.py --path some.sqlite   # another SQLite file (default: PVO_STRUCTX_DB_PATH, else structx_db/structx.sqlite)
+     python structx_db\\init_db.py --databricks         # the Lakebase database named by STRUCTX_DATABASE_URL (additive; never drops)
+     python structx_db\\init_db.py --schema docs/schema.sql       # write the whole schema as SQL (the tracked copy); no database touched
+@@ -26,6 +27,7 @@
+ ROOT = Path(__file__).resolve().parent.parent
+ sys.path.insert(0, str(ROOT))
+ sys.path.insert(1, str(ROOT / "users"))   # the users package is users/users/ in this repository
++sys.path.insert(2, str(ROOT / "eligibility"))   # eligibility_schema.py and its three .sql files
+ 
+ from structx.join import backend  # noqa: E402
+ from structx.join.database import ddl, ensure_schema  # noqa: E402
+@@ -33,12 +35,15 @@
+ from structx.settings.spec import load_spec  # noqa: E402
+ from users import schema as users_schema  # noqa: E402
+ from users.schema import seed_demo_users  # noqa: E402
++import eligibility_schema  # noqa: E402
+ 
+ 
+ def schema(specs: dict, *, postgres: bool = False) -> str:
+     """The whole schema as SQL: structx's tables, then the users package's (the PostgreSQL form when `postgres`)."""
+     sql = ddl(specs).rstrip() + "\n\n" + users_schema.ddl()
+-    return backend.translate_ddl(sql) if postgres else sql
++    sql = backend.translate_ddl(sql) if postgres else sql
++    # eligibility has its own PostgreSQL and SQLite files (JSON checks, trigger, view): appended as written, not translated
++    return sql.rstrip() + "\n\n" + eligibility_schema.ddl(postgres)
+ 
+ 
+ class Store:
+@@ -53,6 +58,7 @@
+             users_schema.ensure_schema(self.conn)
+             if "role_code" not in backend.column_names(self.conn, "user_asset"):
+                 users_schema.add_asset_role_column(self.conn)
++            eligibility_schema.ensure_schema(self.conn, postgres=not backend.is_sqlite_url(url))   # after asset / input tables
+             self.conn.commit()
+         except Exception:
+             self.conn.rollback()
+@@ -76,6 +82,7 @@
+ def main(argv: list[str] | None = None) -> int:
+     parser = argparse.ArgumentParser(description="Create (or reset) the API's database with empty tables.")
+     parser.add_argument("--seed-demo", action="store_true", help="insert the mock's six synthetic demo users when the user table is empty")
++    parser.add_argument("--seed-eligibility", action="store_true", help="load the eligibility base data (policies, rules) when the policy table is empty")
+     parser.add_argument("--fresh", action="store_true", help="SQLite only: delete the existing file first")
+     parser.add_argument("--path", type=Path, help="SQLite file (default: PVO_STRUCTX_DB_PATH, else structx_db/structx.sqlite)")
+     parser.add_argument("--databricks", action="store_true", help="use the Databricks Lakebase database (also when PVO_STRUCTX_DB_SOURCE=databricks)")
+@@ -119,6 +126,10 @@
+             n = seed_demo_users(store.conn)
+             store.conn.commit()
+             print(f"demo users: {n} inserted")
++        if args.seed_eligibility:
++            n = eligibility_schema.seed(store.conn, postgres=not backend.is_sqlite_url(url))
++            store.conn.commit()
++            print(f"eligibility rules: {n} inserted" if n else "eligibility rules: already loaded, nothing changed")
+         names = sorted(backend.table_names(store.conn))
+         counts = {t: store.conn.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] for t in names}
+     finally:
