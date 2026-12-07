@@ -1,0 +1,3002 @@
+{
+ "generated_by": "ira_reference.py",
+ "params": {
+  "threshold_usd": {
+   "2025": 206680891
+  },
+  "threshold_growth_rate": 0.0263,
+  "spend_year_offset": -1,
+  "duration_cap_months": 12,
+  "excluded_modalities": [
+   "Biologic – plasma-derived"
+  ],
+  "small_molecule_value": "Small molecule",
+  "months_small_molecule": 84,
+  "months_other": 132,
+  "selection_month": 2,
+  "mfp_effective_offset_years": 2,
+  "window_years": 15,
+  "non_famp_discount": 0.2,
+  "tiers": [
+   [
+    16,
+    "Long-monopoly",
+    0.4
+   ],
+   [
+    12,
+    "Extended-monopoly",
+    0.65
+   ],
+   [
+    0,
+    "Short-monopoly",
+    0.75
+   ]
+  ],
+  "zero_text_generic": "Generic / biosimilar entry ({generic_year}) before MFP applies (Jan {mfp_year})",
+  "zero_text_window": "MFP applies (Jan {mfp_year}) after the 15-year forecast (ends {last_year})",
+  "zero_text_no_spend": "No Medicare spend from MFP application (Jan {mfp_year}) to generic / biosimilar entry ({generic_year})"
+ },
+ "money_tolerance_usd": 1,
+ "absent_means": "null in expected = key must be absent or null",
+ "cases": [
+  {
+   "name": "worked example",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000.0,
+     61800.0,
+     63654.0,
+     65563.62,
+     67530.5286,
+     69556.444458,
+     71643.13779174001,
+     73792.43192549222,
+     76006.20488325699,
+     78286.3910297547,
+     80634.98276064733,
+     83054.03224346676,
+     85545.65321077076,
+     88112.02280709389,
+     90755.38349130671
+    ],
+    "patent_expiry_year": 2041,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       50000000.0,
+       120000000.0,
+       200000000.0,
+       280000000.0,
+       340000000.0,
+       380000000.0,
+       410000000.0,
+       440000000.0,
+       460000000.0,
+       480000000.0,
+       500000000.0,
+       510000000.0,
+       520000000.0,
+       530000000.0,
+       540000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Indication 2",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2031,
+       1
+      ],
+      "launch_year": 2031,
+      "payer_mix_pct": 40,
+      "revenue": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000,
+       10000
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       5,
+       10,
+       15,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "duration_months": 18,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "in_scope",
+    "clock_year": 2036,
+    "selection_year": 2036,
+    "mfp_year": 2038,
+    "generic_year": 2041,
+    "years_since_approval": 9,
+    "tier": "Short-monopoly",
+    "full_price_runway_years": 10,
+    "lifetime_at_risk": 446955093.83
+   }
+  },
+  {
+   "name": "clock: Feb approval counts in the earlier cycle",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       2
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "clock_year": 2035,
+    "selection_year": 2035
+   }
+  },
+  {
+   "name": "clock: Mar approval moves to the next cycle",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "clock_year": 2036,
+    "selection_year": 2036
+   }
+  },
+  {
+   "name": "re-check: crosses early, below from the clock year on",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0,
+       450000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "not_in_scope",
+    "reason": "Medicare spend stays below the threshold",
+    "failed_rule": "IRA-ELIG-04"
+   }
+  },
+  {
+   "name": "selection outside the 15-year forecast",
+   "input": {
+    "modality": "Biologic (other)",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2033,
+       3
+      ],
+      "launch_year": 2033,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "not_in_scope",
+    "clock_year": 2045,
+    "reason": "Selection year is outside the 15-year forecast",
+    "failed_rule": "IRA-ELIG-04"
+   }
+  },
+  {
+   "name": "generic in the selection year → not in scope",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2036,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "not_in_scope",
+    "generic_year": 2036,
+    "reason": "Generic entry 2036 is on or before selection 2036",
+    "failed_rule": "IRA-ELIG-06"
+   }
+  },
+  {
+   "name": "generic the year after selection → in scope, $0",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2037,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "in_scope",
+    "lifetime_at_risk": 0.0,
+    "zero_reason": "Generic / biosimilar entry (2037) before MFP applies (Jan 2038)"
+   }
+  },
+  {
+   "name": "MFP after the forecast → in scope, $0",
+   "input": {
+    "modality": "Biologic (other)",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2050,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0,
+       10000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Indication 2",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2030,
+       3
+      ],
+      "launch_year": 2030,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "in_scope",
+    "selection_year": 2042,
+    "mfp_year": 2044,
+    "lifetime_at_risk": 0.0,
+    "zero_reason": "MFP applies (Jan 2044) after the 15-year forecast (ends 2042)"
+   }
+  },
+  {
+   "name": "no Medicare spend once the MFP applies → in scope, $0",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "in_scope",
+    "mfp_year": 2038,
+    "lifetime_at_risk": 0.0,
+    "zero_reason": "No Medicare spend from MFP application (Jan 2038) to generic / biosimilar entry (2045)"
+   }
+  },
+  {
+   "name": "tier: 11 years → Short",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2027,
+       1
+      ],
+      "launch_year": null,
+      "payer_mix_pct": 60,
+      "revenue": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "years_since_approval": 11,
+    "tier": "Short-monopoly"
+   }
+  },
+  {
+   "name": "tier: 12 years → Extended",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2026,
+       1
+      ],
+      "launch_year": null,
+      "payer_mix_pct": 60,
+      "revenue": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "years_since_approval": 12,
+    "tier": "Extended-monopoly"
+   }
+  },
+  {
+   "name": "tier: 15 years → Extended",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2023,
+       1
+      ],
+      "launch_year": null,
+      "payer_mix_pct": 60,
+      "revenue": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "years_since_approval": 15,
+    "tier": "Extended-monopoly"
+   }
+  },
+  {
+   "name": "tier: 16 years → Long",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2022,
+       1
+      ],
+      "launch_year": null,
+      "payer_mix_pct": 60,
+      "revenue": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "years_since_approval": 16,
+    "tier": "Long-monopoly",
+    "ceiling": 0.4
+   }
+  },
+  {
+   "name": "tier: month counts (Feb 2022 → 15 full years)",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2022,
+       2
+      ],
+      "launch_year": null,
+      "payer_mix_pct": 60,
+      "revenue": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "years_since_approval": 15
+   }
+  },
+  {
+   "name": "revenue entered and built in the same series",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       null,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       50000,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       10,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": 6,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "us_revenue_by_year": {
+     "2031": 1000000000.0,
+     "2032": 150000000.0
+    }
+   }
+  },
+  {
+   "name": "all indications orphan",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "not_in_scope",
+    "reason": "All indications are FDA orphan-designated",
+    "failed_rule": "IRA-ELIG-03"
+   }
+  },
+  {
+   "name": "orphan spend counts towards the threshold",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0,
+       100000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Orphan",
+      "us_launched": true,
+      "orphan": true,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0,
+       900000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "in_scope",
+    "selection_year": 2036
+   }
+  },
+  {
+   "name": "Year 1 from approval when no launch entered",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": null,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "first_us_launch": 2028
+   }
+  },
+  {
+   "name": "Year 1: an indication without a launch counts with its approval year",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2029,
+       3
+      ],
+      "launch_year": 2030,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     },
+     {
+      "name": "Indication 2",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       6
+      ],
+      "launch_year": null,
+      "payer_mix_pct": 60,
+      "revenue": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "first_us_launch": 2028
+   }
+  },
+  {
+   "name": "plasma-derived → not in scope (IRA-ELIG-07)",
+   "input": {
+    "modality": "Biologic – plasma-derived",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "not_in_scope",
+    "reason": "Excluded: Biologic – plasma-derived",
+    "failed_rule": "IRA-ELIG-07"
+   }
+  },
+  {
+   "name": "text match: 'biologic - plasma-derived' (case, hyphen) is excluded (U1-26)",
+   "input": {
+    "modality": "biologic - plasma-derived",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "not_in_scope",
+    "reason": "Excluded: biologic - plasma-derived",
+    "failed_rule": "IRA-ELIG-07"
+   }
+  },
+  {
+   "name": "text match: ' small  MOLECULE ' gets the small-molecule clock (U1-26)",
+   "input": {
+    "modality": " small  MOLECULE ",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       3
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "in_scope",
+    "clock_year": 2036
+   }
+  },
+  {
+   "name": "assumed month: Q1 date → Low Confidence",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       1
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "clock_year": 2035,
+    "low_confidence": {
+     "reason": "approval month assumed",
+     "earliest_month": {
+      "clock_year": 2035,
+      "selection_year": 2035
+     },
+     "latest_month": {
+      "clock_year": 2036,
+      "selection_year": 2036
+     }
+    }
+   }
+  },
+  {
+   "name": "assumed month: Q3 date → no flag",
+   "input": {
+    "modality": "Small molecule",
+    "wac": [
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000,
+     60000
+    ],
+    "patent_expiry_year": 2045,
+    "exclusivity_years": 5,
+    "indications": [
+     {
+      "name": "Indication 1",
+      "us_launched": true,
+      "orphan": false,
+      "approval": [
+       2028,
+       7
+      ],
+      "launch_year": 2028,
+      "payer_mix_pct": 60,
+      "revenue": [
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0,
+       1000000000.0
+      ],
+      "population": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "share_pct": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "duration_months": null,
+      "approval_month_range": [
+       7,
+       9
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "clock_year": 2036,
+    "low_confidence": null
+   }
+  }
+ ]
+}

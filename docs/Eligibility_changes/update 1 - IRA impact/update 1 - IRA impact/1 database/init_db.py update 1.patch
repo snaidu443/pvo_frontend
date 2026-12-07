@@ -1,0 +1,61 @@
+--- a/db/init_db.py
++++ b/db/init_db.py
+@@ -7,6 +7,7 @@
+     python structx_db\\init_db.py --fresh    # SQLite only: delete the file and recreate (every asset's rows are lost)
+     python structx_db\\init_db.py --seed-demo # also insert the mock's six synthetic demo users (empty user table only)
+     python structx_db\\init_db.py --seed-eligibility  # also load the eligibility base data (empty policy table only)
++    python structx_db\\init_db.py --apply-update-1    # once, after --seed-eligibility: Update 1 rule changes (IRA impact)
+     python structx_db\\init_db.py --path some.sqlite   # another SQLite file (default: PVO_STRUCTX_DB_PATH, else structx_db/structx.sqlite)
+     python structx_db\\init_db.py --databricks         # the Lakebase database named by STRUCTX_DATABASE_URL (additive; never drops)
+     python structx_db\\init_db.py --schema docs/schema.sql       # write the whole schema as SQL (the tracked copy); no database touched
+@@ -28,6 +29,7 @@
+ sys.path.insert(0, str(ROOT))
+ sys.path.insert(1, str(ROOT / "users"))   # the users package is users/users/ in this repository
+ sys.path.insert(2, str(ROOT / "eligibility"))   # eligibility_schema.py and its three .sql files
++sys.path.insert(3, str(ROOT / "impact"))        # Update 1: impact_schema.py and its .sql files
+
+ from structx.join import backend  # noqa: E402
+ from structx.join.database import ddl, ensure_schema  # noqa: E402
+@@ -36,6 +38,7 @@
+ from users import schema as users_schema  # noqa: E402
+ from users.schema import seed_demo_users  # noqa: E402
+ import eligibility_schema  # noqa: E402
++import impact_schema  # noqa: E402
+
+
+ def schema(specs: dict, *, postgres: bool = False) -> str:
+@@ -44,6 +47,6 @@
+     sql = backend.translate_ddl(sql) if postgres else sql
+     # eligibility has its own PostgreSQL and SQLite files (JSON checks, trigger, view): appended as written, not translated
+-    return sql.rstrip() + "\n\n" + eligibility_schema.ddl(postgres)
++    return sql.rstrip() + "\n\n" + eligibility_schema.ddl(postgres).rstrip() + "\n\n" + impact_schema.ddl(postgres)
+
+
+ class Store:
+@@ -59,6 +62,7 @@
+             if "role_code" not in backend.column_names(self.conn, "user_asset"):
+                 users_schema.add_asset_role_column(self.conn)
+             eligibility_schema.ensure_schema(self.conn, postgres=not backend.is_sqlite_url(url))   # after asset / input tables
++            impact_schema.ensure_schema(self.conn, postgres=not backend.is_sqlite_url(url))        # after eligibility and document tables
+             self.conn.commit()
+         except Exception:
+             self.conn.rollback()
+@@ -83,6 +87,7 @@
+     parser = argparse.ArgumentParser(description="Create (or reset) the API's database with empty tables.")
+     parser.add_argument("--seed-demo", action="store_true", help="insert the mock's six synthetic demo users when the user table is empty")
+     parser.add_argument("--seed-eligibility", action="store_true", help="load the eligibility base data (policies, rules) when the policy table is empty")
++    parser.add_argument("--apply-update-1", action="store_true", help="once, after the eligibility base data: apply the Update 1 rule changes (skipped if already applied)")
+     parser.add_argument("--fresh", action="store_true", help="SQLite only: delete the existing file first")
+     parser.add_argument("--path", type=Path, help="SQLite file (default: PVO_STRUCTX_DB_PATH, else structx_db/structx.sqlite)")
+     parser.add_argument("--databricks", action="store_true", help="use the Databricks Lakebase database (also when PVO_STRUCTX_DB_SOURCE=databricks)")
+@@ -130,6 +135,10 @@
+             n = eligibility_schema.seed(store.conn, postgres=not backend.is_sqlite_url(url))
+             store.conn.commit()
+             print(f"eligibility rules: {n} inserted" if n else "eligibility rules: already loaded, nothing changed")
++        if args.apply_update_1:   # an error leaves it uncommitted: closing the connection rolls it back
++            done = impact_schema.apply_update_1(store.conn, postgres=not backend.is_sqlite_url(url))
++            store.conn.commit()
++            print("update 1: rule changes applied" if done else "update 1: already applied, nothing changed")
+         names = sorted(backend.table_names(store.conn))
+         counts = {t: store.conn.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] for t in names}
+     finally:
